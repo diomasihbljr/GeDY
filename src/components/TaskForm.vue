@@ -63,39 +63,19 @@ function clearErrors() {
   errors.deadline = ''
 }
 
-function validateForm() {
-  clearErrors()
+if (form.deadline) {
+  const [year, month, day] = form.deadline.split('-').map(Number)
 
-  const title = form.title.trim()
-  const description = form.description.trim()
-  const category = form.category.trim()
+  const date = new Date(year, month - 1, day)
 
-  if (!title) {
-    errors.title = 'Nama tugas wajib diisi.'
-  } else if (title.length > 100) {
-    errors.title = 'Nama tugas maksimal 100 karakter.'
+  const isValid =
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+
+  if (!isValid) {
+    errors.deadline = 'Tanggal deadline tidak valid'
   }
-
-  if (description.length > 500) {
-    errors.description = 'Deskripsi maksimal 500 karakter.'
-  }
-
-  if (category.length > 40) {
-    errors.category = 'Kategori maksimal 40 karakter.'
-  }
-
-  if (form.deadline) {
-    const selectedDate = new Date(`${form.deadline}T00:00:00`)
-    const isValidDate =
-      !Number.isNaN(selectedDate.getTime()) &&
-      selectedDate.toISOString().slice(0, 10) === form.deadline
-
-    if (!isValidDate) {
-      errors.deadline = 'Tanggal deadline tidak valid.'
-    }
-  }
-
-  return !Object.values(errors).some(Boolean)
 }
 
 async function handleSubmit() {
