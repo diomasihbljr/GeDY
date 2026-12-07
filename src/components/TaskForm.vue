@@ -1,6 +1,6 @@
 
 <script setup>
-import { reactive, ref, watch } from 'vue'
+import { reactive, watch } from 'vue'
 
 const props = defineProps({
   initialTask: {
@@ -28,8 +28,6 @@ const errors = reactive({
   category: '',
   deadline: '',
 })
-
-const isSubmitting = ref(false)
 
 watch(
   () => props.initialTask,
@@ -78,24 +76,59 @@ if (form.deadline) {
   }
 }
 
-async function handleSubmit() {
-  if (isSubmitting.value) return
+function validateForm() {
+  clearErrors()
+
+  // Validasi nama tugas
+  if (!form.title.trim()) {
+    errors.title = 'Nama tugas wajib diisi'
+  }
+
+  // Validasi panjang nama tugas
+  if (form.title.trim().length > 100) {
+    errors.title = 'Nama tugas maksimal 100 karakter'
+  }
+
+  // Validasi panjang deskripsi
+  if (form.description.trim().length > 500) {
+    errors.description = 'Deskripsi maksimal 500 karakter'
+  }
+
+  // Validasi panjang kategori
+  if (form.category.trim().length > 40) {
+    errors.category = 'Kategori maksimal 40 karakter'
+  }
+
+  // Validasi deadline
+  if (form.deadline) {
+    const [year, month, day] = form.deadline.split('-').map(Number)
+
+    const date = new Date(year, month - 1, day)
+
+    const isValid =
+      date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day
+
+    if (!isValid) {
+      errors.deadline = 'Tanggal deadline tidak valid'
+    }
+  }
+
+  return !Object.values(errors).some(Boolean)
+}
+
+function handleSubmit() {
+  if (props.submitting) return
 
   if (!validateForm()) return
 
-  isSubmitting.value = true
-
-  try {
-    await emit('submit', {
-      title: form.title.trim(),
-      description: form.description.trim(),
-      category: form.category.trim(),
-      deadline: form.deadline,
-    })
-
-  } finally {
-    isSubmitting.value = false
-  }
+  emit('submit', {
+    title: form.title.trim(),
+    description: form.description.trim(),
+    category: form.category.trim(),
+    deadline: form.deadline,
+  })
 }
 </script>
 
@@ -197,23 +230,22 @@ async function handleSubmit() {
       <button
         type="button"
         class="cancel-button"
-        :disabled="isSubmitting"
+        :disabled="submitting"
         @click="emit('cancel')"
       >
         Batal
       </button>
-
+    
       <button
         type="submit"
         class="submit-button"
-        :disabled="isSubmitting"
+        :disabled="submitting"
       >
-        {{
-          isSubmitting
-            ? 'Menyimpan...'
-            : initialTask
-              ? 'Simpan Perubahan'
-              : 'Tambah Tugas'
+        {{ submitting
+          ? 'Menyimpan...'
+          : initialTask
+            ? 'Simpan Perubahan'
+            : 'Tambah Tugas'
         }}
       </button>
     </div>
