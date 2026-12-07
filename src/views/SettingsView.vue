@@ -56,7 +56,7 @@ onMounted(() => {
     <header class="page-header">
       <span class="eyebrow">WORKSPACE / PREFERENCES</span>
       <h1>Settings</h1>
-      <p>Sesuaikan pengalaman menggunakan Taskly.</p>
+      <p>Sesuaikan pengalaman menggunakan GeDY.</p>
     </header>
 
     <div class="settings-content">
@@ -141,7 +141,7 @@ onMounted(() => {
           </div>
 
           <div>
-            <h2>About Taskly</h2>
+            <h2>About GeDY</h2>
             <p>Informasi mengenai aplikasi.</p>
           </div>
         </div>
@@ -149,7 +149,7 @@ onMounted(() => {
         <div class="about-list">
           <div class="about-item">
             <span>Application Name</span>
-            <strong>Taskly</strong>
+            <strong>GeDY</strong>
           </div>
 
           <div class="about-item">

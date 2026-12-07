@@ -33,7 +33,8 @@ const navigation = [
           />
         </svg>
       </span>
-      <span class="brand-name">taskly</span>
+      <span class="brand-name">GeDY</span>
+      <span class="brand-tagline">Gerak Dulu Yuk!</span>
     </div>
 
     <div class="sidebar-action">
@@ -103,6 +104,25 @@ const navigation = [
   font-size: 21px;
   font-weight: 600;
   letter-spacing: -1px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-tagline {
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 500;
 }
 
 .section-label {

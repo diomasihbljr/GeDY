@@ -114,7 +114,7 @@ function saveProfile() {
     <header class="page-header">
       <span class="eyebrow">WORKSPACE / ACCOUNT</span>
       <h1>My Profile</h1>
-      <p>Kelola informasi dan identitas akun Taskly kamu.</p>
+      <p>Kelola informasi dan identitas akun Gedy kamu.</p>
     </header>
 
     <div class="profile-layout">
